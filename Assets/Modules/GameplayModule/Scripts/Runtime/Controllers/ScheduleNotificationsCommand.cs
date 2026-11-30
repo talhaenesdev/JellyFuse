@@ -37,21 +37,35 @@ namespace Modules.GameplayModule.Controllers
             }
             else _notifications.Cancel(GameplayNotifications.LIVES_FULL);
 
+            // One reminder for every day away, at the hour the player was last seen, the messages taking turns so no
+            // two days in a row read the same.
             var now = DateTime.Now;
-            // A day away: the player's own animal is hungry, by name, when an animal is chosen.
             string animal = AnimalName();
-            _notifications.Schedule(GameplayNotifications.COME_BACK_SOON,
-                animal != null
-                    ? string.Format(Text("notification.hungry.title", "{0} is hungry!"), animal)
-                    : Text("notification.come_back_soon.title", "The jellies miss you"),
-                animal != null
-                    ? Text("notification.hungry.text", "Come fuse the jellies and feed them!")
-                    : Text("notification.come_back_soon.text", "A new level is waiting. Come back and play!"),
-                now.AddHours(GameplayNotifications.SOON_HOURS));
-            _notifications.Schedule(GameplayNotifications.COME_BACK_LATER,
-                Text("notification.come_back_later.title", "Still there?"),
-                Text("notification.come_back_later.text", "Your jellies are getting bored. Jump back in!"),
-                now.AddHours(GameplayNotifications.LATER_HOURS));
+            for (int day = 1; day <= GameplayNotifications.COME_BACK_DAYS; day++)
+            {
+                var (title, text) = ComeBackMessage(day, animal);
+                _notifications.Schedule(GameplayNotifications.ComeBack(day), title, text, now.AddDays(day));
+            }
+        }
+
+        /// <summary>The reminder for a day away: the player's own hungry animal, the daily reward, a new level, a nudge.</summary>
+        private (string title, string text) ComeBackMessage(int day, string animal)
+        {
+            switch ((day - 1) % 4)
+            {
+                case 0 when animal != null:
+                    return (string.Format(Text("notification.hungry.title", "{0} is hungry!"), animal),
+                        Text("notification.hungry.text", "Come fuse the jellies and feed them!"));
+                case 1:
+                    return (Text("notification.daily_reward.title", "Your daily reward is waiting"),
+                        Text("notification.daily_reward.text", "Open Jelly Fuse to claim today's gift!"));
+                case 3:
+                    return (Text("notification.come_back_later.title", "Still there?"),
+                        Text("notification.come_back_later.text", "Your jellies are getting bored. Jump back in!"));
+                default:
+                    return (Text("notification.come_back_soon.title", "The jellies miss you"),
+                        Text("notification.come_back_soon.text", "A new level is waiting. Come back and play!"));
+            }
         }
 
         /// <summary>The chosen avatar's animal in the player's language, the cat when none was ever chosen; null when it has no name.</summary>
