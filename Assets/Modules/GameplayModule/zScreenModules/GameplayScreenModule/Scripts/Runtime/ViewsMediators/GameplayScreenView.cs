@@ -399,6 +399,7 @@ namespace Modules.GameplayModule.GameplayScreenModule.ViewsMediators
             if (_pendingReward > 0 || _coinFlight != null) FinishCoinFlight();
             if (_panelDelay != null) { StopCoroutine(_panelDelay); _panelDelay = null; }
             StopCelebration();
+            StopNudge();
             EndOutOfLives();
             if (_winScore != null) _winScore.gameObject.SetActive(false);
             HideStars();
@@ -431,6 +432,7 @@ namespace Modules.GameplayModule.GameplayScreenModule.ViewsMediators
             _panelDelay = null;
             ShowDim(panel);
             if (panel == _winPanel) { Celebrate(panel); StartCoinFlight(); }
+            StartNudge(panel == _winPanel ? (_nextButton != null ? _nextButton.transform : null) : (_tryAgain != null ? _tryAgain.transform : null));
         }
         private static void ShowDim(RectTransform panel) { panel.parent.gameObject.SetActive(true); panel.parent.SetAsLastSibling(); }
         public void ApplyLevel(int number, bool hasNext) { _levelNumber = number; _hasNextLevel = hasNext; if (_built) _levelLabel.text = LevelText(); _adOffers = AdOffersRVO.None; HidePanels(); }

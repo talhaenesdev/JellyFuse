@@ -174,6 +174,30 @@ namespace Modules.PetHomeModule.Models
             return reward;
         }
 
+        public void CountWin()
+        {
+            if (Save != null) Save.WinsWaiting++;
+        }
+
+        public void FeedWins()
+        {
+            var save = Save;
+            var config = Config;
+            if (save == null || config == null || save.WinsWaiting <= 0) return;
+            int wins = save.WinsWaiting;
+            save.WinsWaiting = 0;
+            // Each win fills one bowl the pet ate empty...
+            for (int i = 0; i < wins && save.EmptyBowls.Count > 0; i++) save.EmptyBowls.RemoveAt(0);
+            // ...and cheers it up; a pet filled to the top is owed its reward like any other way.
+            int happiness = Happiness + wins * config.HappyLevelWon;
+            while (happiness >= 100)
+            {
+                _reward += config.HappyReward;
+                happiness = config.HappyAfterReward + (happiness - 100);
+            }
+            save.Happiness = Mathf.Clamp(happiness, 0, 100);
+        }
+
         public void PassTime(System.DateTime nowUtc)
         {
             var save = Save;

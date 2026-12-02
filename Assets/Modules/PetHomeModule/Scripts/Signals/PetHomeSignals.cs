@@ -24,6 +24,8 @@ namespace Modules.PetHomeModule.Signals
         public Signal<string> Eat = new();
         /// <summary>An empty bowl was filled again, by id.</summary>
         public Signal<string> Refill = new();
+        /// <summary>A level was won: the pet is fed with it the next time the home opens.</summary>
+        public Signal LevelWon = new();
         /// <summary>Something was done for the pet: it is happier.</summary>
         public Signal<PetHomeCare> Care = new();
         /// <summary>The purse answered a CoinsRequested: the key it was asked with, and whether the coins were taken.</summary>

@@ -121,6 +121,8 @@ namespace Modules.GameplayModule.Signals
 
     public class GameplaySignalsOutgoing
     {
+        /// <summary>A level was won and paid: what else in the game a win feeds, such as the pet home, hears it here.</summary>
+        public Signal LevelWon = new();
         public Signal<PuzzleTurnVO> BoardChanged = new(hideCommandLog: true);
         public Signal<float> TimeChanged = new(hideCommandLog: true);
         /// <summary>The level number that just started, and whether a next level follows it.</summary>

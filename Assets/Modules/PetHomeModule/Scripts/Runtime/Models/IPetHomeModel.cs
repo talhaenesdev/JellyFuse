@@ -27,5 +27,9 @@ namespace Modules.PetHomeModule.Models
         int TakeReward();
         /// <summary>The time since the home was last seen: happiness wears off, and the pet eats from its bowls.</summary>
         void PassTime(System.DateTime nowUtc);
+        /// <summary>A level won while the home is closed, kept until it opens. Needs no config, so it costs no loading.</summary>
+        void CountWin();
+        /// <summary>The wins kept since the home last opened: empty bowls filled, one a win, and the pet happier.</summary>
+        void FeedWins();
     }
 }

@@ -40,6 +40,7 @@ namespace Modules.ConnectorModule.RootsContexts
             _screenSignals.Outgoing.RefillClicked.Connect(_petHomeSignals.Incoming.Refill, GROUP);
             _screenSignals.Outgoing.Cared.Connect(_petHomeSignals.Incoming.Care, GROUP);
             _gameplaySignals.Outgoing.CoinsSpent.Connect(_petHomeSignals.Incoming.CoinsAnswered, GROUP);
+            _gameplaySignals.Outgoing.LevelWon.Connect(_petHomeSignals.Incoming.LevelWon, GROUP);
         }
 
         private void OutgoingSignals()

@@ -19,5 +19,7 @@ namespace Modules.PetHomeModule.Shared.Data.UnityObjects
         public int Happiness = -1;
         [Tooltip("When the pet home was last looked at, as UTC ticks: time away is counted from here.")]
         public long LastSeen;
+        [Tooltip("Levels won since the home was last opened: each fills an empty bowl and cheers the pet up when it opens.")]
+        public int WinsWaiting;
     }
 }

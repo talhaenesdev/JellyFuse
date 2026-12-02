@@ -28,6 +28,8 @@ namespace Modules.PetHomeModule.Shared.Data.UnityObjects
         public int HappyPetted = 3;
         [Tooltip("Happiness a nap in a bed gives.")]
         public int HappySlept = 10;
+        [Tooltip("Happiness every level won gives, counted when the home next opens.")]
+        public int HappyLevelWon = 5;
         [Tooltip("Happiness lost for every hour the player is away.")]
         public float HappyLossPerHour = 2;
         [Tooltip("Coins given each time the pet's happiness fills up.")]

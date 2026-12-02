@@ -448,7 +448,8 @@ namespace Modules.GameplayModule.RootsContexts
                 .ToSequence<ILocalSaveService.Commands.Save>(PROGRESS)
                 .ToSequence<AnnounceBoostersCommand>()
                 .ToSequence<AnnounceAdOffersCommand>()
-                .ToSequence<AnnounceEventsCommand>();
+                .ToSequence<AnnounceEventsCommand>()
+                .ToSequence<SignalDispatchCommand>(_signals.Outgoing.LevelWon);
         }
 
         public override void Setup()

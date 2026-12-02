@@ -33,6 +33,8 @@ namespace Modules.PetHomeModule.RootsContexts
                 .ToSequence<LoadPetHomeConfigCommand>()
                 .ToSequence<GivePetHomeStartersCommand>()
                 .ToSequence<PassPetHomeTimeCommand>()
+                .ToSequence<FeedPetHomeWinsCommand>()
+                .ToSequence<RewardPetHomeCommand>()
                 .ToSequence<ILocalSaveService.Commands.Save>(SAVE)
                 .ToSequence<OpenPetHomeCommand>();
             CommandBinder.Bind(_signals.Incoming.Pick)
@@ -54,6 +56,9 @@ namespace Modules.PetHomeModule.RootsContexts
                 .ToSequence<RefillPetHomeBowlCommand>()
                 .ToSequence<ILocalSaveService.Commands.Save>(SAVE)
                 .ToSequence<AnnouncePetHomeCommand>();
+            CommandBinder.Bind(_signals.Incoming.LevelWon)
+                .ToSequence<CountPetHomeWinCommand>()
+                .ToSequence<ILocalSaveService.Commands.Save>(SAVE);
             CommandBinder.Bind(_signals.Incoming.Care)
                 .ToSequence<CarePetHomeCommand>()
                 .ToSequence<RewardPetHomeCommand>()
