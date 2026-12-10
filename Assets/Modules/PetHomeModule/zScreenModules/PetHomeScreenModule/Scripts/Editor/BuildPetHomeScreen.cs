@@ -102,6 +102,29 @@ namespace Modules.PetHomeModule.PetHomeScreenModule.Editor
             ("Decor_ScratchPost", PetHomeCategory.Decor, 500, .45f, new Vector2(.85f, .45f)),
             ("Decor_Shelf", PetHomeCategory.Decor, 600, .48f, new Vector2(.15f, .95f)),
             ("Decor_Fountain", PetHomeCategory.Decor, 1200, .42f, new Vector2(.5f, .85f)),
+
+            // New Year - sold only through WINTER's dates.
+            ("Room_Winter", PetHomeCategory.Room, 2000, 1, Vector2.zero),
+            ("Bowl_Bauble", PetHomeCategory.Bowl, 300, .15f, new Vector2(.7f, .28f)),
+            ("Bed_CandyCane", PetHomeCategory.Bed, 600, .3f, new Vector2(.3f, .5f)),
+            ("Bed_Sleigh", PetHomeCategory.Bed, 900, .34f, new Vector2(.7f, .55f)),
+            ("Bed_Gingerbread", PetHomeCategory.Bed, 1200, .48f, new Vector2(.2f, .7f)),
+            ("Toy_Reindeer", PetHomeCategory.Toy, 250, .16f, new Vector2(.55f, .3f)),
+            ("Decor_WinterRug", PetHomeCategory.Decor, 300, .14f, new Vector2(.5f, .35f)),
+            ("Decor_Presents", PetHomeCategory.Decor, 350, .22f, new Vector2(.8f, .7f)),
+            ("Decor_Stocking", PetHomeCategory.Decor, 350, .3f, new Vector2(.15f, .85f)),
+            ("Decor_StarLantern", PetHomeCategory.Decor, 400, .28f, new Vector2(.9f, .6f)),
+            ("Decor_SnowGlobe", PetHomeCategory.Decor, 500, .22f, new Vector2(.4f, .8f)),
+            ("Decor_Snowman", PetHomeCategory.Decor, 700, .42f, new Vector2(.85f, .82f)),
+            ("Decor_XmasTree", PetHomeCategory.Decor, 1000, .55f, new Vector2(.12f, .9f)),
+        };
+
+        /// <summary>The New Year season the winter items are sold in, as MM-dd: over the turn of the year.</summary>
+        private const string WINTER_FROM = "12-15", WINTER_UNTIL = "01-10";
+        private static readonly HashSet<string> WINTER_ITEMS = new()
+        {
+            "Room_Winter", "Bowl_Bauble", "Bed_CandyCane", "Bed_Sleigh", "Bed_Gingerbread", "Toy_Reindeer", "Decor_WinterRug",
+            "Decor_Presents", "Decor_Stocking", "Decor_StarLantern", "Decor_SnowGlobe", "Decor_Snowman", "Decor_XmasTree",
         };
 
         [MenuItem("Tools/Wobble Fuse/Rebuild Pet Home")]
@@ -170,8 +193,10 @@ namespace Modules.PetHomeModule.PetHomeScreenModule.Editor
                     Id = id, Category = cat, Sprite = Art(id), Height = height, Spot = spot,
                     Price = prices.TryGetValue(id, out int kept) ? kept : price,
                     EmptySprite = cat == PetHomeCategory.Bowl ? Art(id + "_Empty") : null,
-                    Floor = floors.TryGetValue(id, out var floor) ? floor : new Rect(.3f, .08f, .4f, .42f),
+                    Floor = floors.TryGetValue(id, out var floor) ? floor : id == "Room_Winter" ? new Rect(.04f, .03f, .92f, .57f) : new Rect(.3f, .08f, .4f, .42f),
                     Shadow = shadows.TryGetValue(id, out var shadow) ? shadow : new Color(.22f, .1f, .32f, .3f),
+                    OnSaleFrom = WINTER_ITEMS.Contains(id) ? WINTER_FROM : null,
+                    OnSaleUntil = WINTER_ITEMS.Contains(id) ? WINTER_UNTIL : null,
                 });
             }
             config.StarterItems = new List<string> { "Bowl_Ceramic", "Bed_Cushion" };

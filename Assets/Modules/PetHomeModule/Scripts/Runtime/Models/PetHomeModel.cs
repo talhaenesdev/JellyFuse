@@ -83,7 +83,7 @@ namespace Modules.PetHomeModule.Models
         }
 
         /// <summary>A rug lies under things and a wall decoration hangs above them: neither takes up floor.</summary>
-        private static readonly HashSet<string> LIES_FLAT = new() { "Decor_Rug", "Decor_Frame", "Decor_Lights" };
+        private static readonly HashSet<string> LIES_FLAT = new() { "Decor_Rug", "Decor_WinterRug", "Decor_Frame", "Decor_Lights" };
 
         public void Place(PlacedItemSVO placed)
         {
@@ -108,7 +108,9 @@ namespace Modules.PetHomeModule.Models
 
         public PetHomeRVO Snapshot() => new()
         {
-            Items = Config != null ? Config.Items : new List<PetHomeItemCVO>(),
+            Items = Config != null
+                ? Config.Items.FindAll(i => i != null && (i.OnSale(System.DateTime.Now) || Owns(i.Id)))
+                : new List<PetHomeItemCVO>(),
             Owned = Save != null ? new HashSet<string>(Save.Owned) : new HashSet<string>(),
             Placed = Save != null ? Save.Placed.ConvertAll(p => new PlacedItemSVO(p.Id, p.X, p.Y)) : new List<PlacedItemSVO>(),
             Room = Save != null ? Save.Room : null,

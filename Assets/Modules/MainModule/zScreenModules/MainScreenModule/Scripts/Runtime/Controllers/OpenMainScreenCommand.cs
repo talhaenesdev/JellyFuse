@@ -28,6 +28,13 @@ namespace Modules.MainModule.MainScreenModule.Controllers
         /// What Stop() does here is this game's answer and not the framework's - another game
         /// releases and carries on, or dispatches a signal that opens something else instead.
         /// </summary>
+        /// <summary>The New Year season: 15 December to 10 January, over the turn of the year.</summary>
+        private static bool IsWinterSeason(DateTime day)
+        {
+            int today = day.Month * 100 + day.Day;
+            return today >= 1215 || today <= 110;
+        }
+
         public override async void Execute()
         {
             Retain();
@@ -58,6 +65,8 @@ namespace Modules.MainModule.MainScreenModule.Controllers
                 int next = levels != null ? levels.StartIndex(progress) : -1;
                 screen.ApplyNextLevel(next + 1);
                 screen.ApplyCoins(progress != null ? progress.Coins : 0);
+                // Snow falls over the menu through the New Year season.
+                screen.ShowSnow(IsWinterSeason(DateTime.Now));
                 var lives = _shared.GetScriptable<CD_Lives>();
                 if (progress != null && lives != null)
                     screen.ApplyLives(new LivesStateRVO { Lives = progress.LivesGranted ? progress.Lives : lives.StartLives, MaxLives = lives.MaxLives });

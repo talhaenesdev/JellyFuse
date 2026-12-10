@@ -22,6 +22,8 @@ namespace Modules.PetHomeModule.Controllers
         {
             var item = _model.Item(_id);
             if (item == null) { Retain(); Stop(); return; }
+            // A seasonal item out of season is not sold; one bought in season stays the player's.
+            if (!_model.Owns(_id) && !item.OnSale(System.DateTime.Now)) { Retain(); Stop(); return; }
             if (_model.Owns(_id) || item.Price <= 0)
             {
                 _model.Own(_id);

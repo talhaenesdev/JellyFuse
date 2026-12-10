@@ -480,7 +480,7 @@ namespace Modules.PetHomeModule.PetHomeScreenModule.ViewsMediators
         // ---- shadows ----
 
         /// <summary>Things that lie flat on the floor or hang on the wall cast nothing on it.</summary>
-        private static readonly HashSet<string> FLAT = new() { "Decor_Rug", "Decor_Frame", "Decor_Lights" };
+        private static readonly HashSet<string> FLAT = new() { "Decor_Rug", "Decor_WinterRug", "Decor_Frame", "Decor_Lights" };
         private readonly Dictionary<Transform, Image> _shadowOf = new();
         private Color _shadowColor = new(.22f, .1f, .32f, .3f);
         private Sprite _shadowSprite;

@@ -19,7 +19,7 @@ namespace Modules.MainModule.MainScreenModule.ViewsMediators
     /// in the prefab is its fallback; its key reads the language in use.
     /// </summary>
     [RequireComponent(typeof(ViewInjector))]
-    public class MainScreenView : ScreenView
+    public partial class MainScreenView : ScreenView
     {
         [Tooltip("The 760-unit-wide column everything sits in; scaled to the screen's width.")]
         [SerializeField] private RectTransform _content;
@@ -243,6 +243,7 @@ namespace Modules.MainModule.MainScreenModule.ViewsMediators
         // the size differs from the one last fitted.
         private void LateUpdate()
         {
+            FallSnow();
             if (!_built || _content == null) return;
             // The top and nav bars are placed by the layout asset after this view fits, so the shop follows them here.
             FitShopPage();
